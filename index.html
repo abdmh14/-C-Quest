@@ -2,17 +2,20 @@
 <html lang="ar" dir="rtl" id="htmlTag">
 <head>
 <meta charset="UTF-8">
-<title>C-Quest Global</title>
+<title>Code-Quest | Multi-Language Academy</title>
 <style>
   :root { --bg:#0f171e; --card:#18242e; --card2:#1f2e3b; --green:#58cc02; --blue:#1cb0f6; --gold:#ffc800; --purple:#ce82ff; --red:#ff4b4b; }
   body { font-family: Tahoma, sans-serif; background: var(--bg); color: #fff; margin: 0; padding-bottom: 50px; }
-  header { background: var(--card); padding: 15px 20px; border-bottom: 2px solid #2b3c4a; position: sticky; top: 0; z-index: 50; }
-  .top { max-width: 880px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  header { background: var(--card); padding: 14px 20px; border-bottom: 2px solid #2b3c4a; position: sticky; top: 0; z-index: 50; }
+  .top { max-width: 920px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
   .stat { background: var(--bg); padding: 7px 12px; border-radius: 10px; font-weight: bold; border: 1px solid #2b3c4a; font-size: 14px; }
   select { background: var(--blue); color: #000; font-weight: bold; border: none; padding: 7px 10px; border-radius: 8px; cursor: pointer; }
-  .pwrap { max-width: 880px; margin: 10px auto 0; background: #0a1014; height: 10px; border-radius: 8px; overflow: hidden; }
+  .prog-tabs { max-width: 920px; margin: 12px auto 0; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .ptab { background: var(--bg); color: #aaa; border: 2px solid #2b3c4a; padding: 8px 18px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 15px; transition: 0.2s; }
+  .ptab.act { background: var(--green); color: #000; border-color: var(--green); }
+  .pwrap { max-width: 920px; margin: 10px auto 0; background: #0a1014; height: 10px; border-radius: 8px; overflow: hidden; }
   .pfill { height: 100%; background: linear-gradient(90deg, var(--green), var(--blue)); width: 0%; transition: 0.4s; }
-  .box { max-width: 880px; width: 92%; margin: 20px auto; }
+  .box { max-width: 920px; width: 92%; margin: 20px auto; }
   .room { background: var(--card); border-radius: 14px; padding: 18px; border: 2px solid #2b3c4a; margin-bottom: 20px; }
   .cups { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
   .cup { background: var(--bg); border: 2px solid #2b3c4a; border-radius: 10px; padding: 10px; text-align: center; opacity: 0.35; }
@@ -20,7 +23,6 @@
   .medals { display: flex; flex-wrap: wrap; gap: 6px; }
   .medal { background: var(--bg); border: 1px solid #2b3c4a; padding: 5px 10px; border-radius: 15px; font-size: 12px; opacity: 0.35; }
   .medal.win { opacity: 1; border-color: var(--purple); color: var(--purple); font-weight: bold; }
-  .ch { color: var(--blue); border-inline-start: 4px solid var(--blue); padding-inline-start: 10px; margin: 25px 0 12px; font-size: 18px; font-weight: bold; }
   .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 10px; border: 2px solid #2b3c4a; }
   .card.locked { opacity: 0.4; pointer-events: none; }
   .card.done { border-color: var(--green); }
@@ -31,7 +33,7 @@
   .quiz { display: none; background: var(--card2); padding: 14px; border-radius: 10px; }
   .opt { display: block; width: 100%; text-align: left; direction: ltr; background: var(--bg); color: #fff; border: 2px solid #2b3c4a; padding: 10px; margin: 6px 0; border-radius: 8px; cursor: pointer; font-family: monospace; }
   .opt:hover { border-color: var(--blue); }
-  textarea { width: 100%; height: 90px; background: #0a1014; color: #58cc02; border: 2px solid #2b3c4a; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 14px; direction: ltr; text-align: left; box-sizing: border-box; }
+  textarea { width: 100%; height: 85px; background: #0a1014; color: #58cc02; border: 2px solid #2b3c4a; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 14px; direction: ltr; text-align: left; box-sizing: border-box; }
   .btn { background: var(--green); color: #000; font-weight: bold; border: none; padding: 9px 18px; border-radius: 8px; cursor: pointer; margin-top: 8px; }
   .btn.blue { background: var(--blue); }
   .btn.ghost { background: none; color: #aaa; border: 1px solid #444; margin-inline-start: 8px; }
@@ -41,24 +43,18 @@
 <body>
 <header>
   <div class="top">
-    <div style="font-size:18px;font-weight:bold;color:var(--green)">🎮 C-Quest</div>
+    <div style="font-size:19px;font-weight:bold;color:var(--green)">🚀 Code-Quest</div>
     <div class="stat" style="color:var(--blue)">🎖️ <span id="trank"></span>: <span id="rank"></span></div>
     <div class="stat" style="color:var(--gold)">⚡ <span id="xp">0</span> XP</div>
-    <div class="stat" style="color:var(--purple)">🏅 <span id="mcnt">0</span>/16</div>
+    <div class="stat" style="color:var(--purple)">🏅 <span id="mcnt">0</span>/8</div>
     <select id="langSel" onchange="setLang(this.value)">
-      <option value="ar">🇸🇦 العربية</option>
-      <option value="en">🇺🇸 English</option>
-      <option value="fr">🇫🇷 Français</option>
-      <option value="es">🇪🇸 Español</option>
-      <option value="de">🇩🇪 Deutsch</option>
-      <option value="it">🇮🇹 Italiano</option>
-      <option value="pt">🇧🇷 Português</option>
-      <option value="ru">🇷🇺 Русский</option>
-      <option value="ja">🇯🇵 日本語</option>
-      <option value="zh">🇨🇳 中文</option>
+      <option value="ar">🇸🇦 العربية</option><option value="en">🇺🇸 English</option><option value="fr">🇫🇷 Français</option>
+      <option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option>
+      <option value="pt">🇧🇷 Português</option><option value="ru">🇷🇺 Русский</option><option value="ja">🇯🇵 日本語</option><option value="zh">🇨🇳 中文</option>
     </select>
     <button class="btn ghost" id="treset" style="margin:0;padding:6px 10px" onclick="reset()"></button>
   </div>
+  <div class="prog-tabs" id="ptabs"></div>
   <div class="pwrap"><div class="pfill" id="pbar"></div></div>
 </header>
 <div class="box">
@@ -72,45 +68,77 @@
 <div id="msg"></div>
 <script>
 const L10 = {
-  ar:{dir:"rtl",rk:"الرتبة",rs:"تصفير",tr:"🏆 خزانة الكؤوس والميداليات",sq:"فهمت، أظهر التحدي 🔥",rv:"👀 مراجعة المثال",rn:"فحص الكود ▶",dn:"✓ مكتمل",ph:"اكتب الكود هنا...",wn:"🎉 رائع! +",er:"❌ خطأ! تلميح: ",ok:"✅ صحيح!",rks:["مبتدئ 🌱","متدرب 💻","مبرمج C ⚡","مطور ألعاب 🎮","مهندس محركات 🛠️","أسطورة C 👑"],ch:["الفصل 1: الأساسيات","الفصل 2: الحلقات والدوال","الفصل 3: المصفوفات والهياكل","الفصل 4: المؤشرات والملفات"],cp:["كأس المبتدئ","كأس المنطق","كأس المحركات","كأس أسطورة C"]},
-  en:{dir:"ltr",rk:"Rank",rs:"Reset",tr:"🏆 Trophies & Medals",sq:"Start Challenge 🔥",rv:"👀 Example",rn:"Run Code ▶",dn:"✓ Done",ph:"Write C code...",wn:"🎉 Awesome! +",er:"❌ Hint: ",ok:"✅ Correct!",rks:["Novice 🌱","Coder 💻","C Dev ⚡","Game Dev 🎮","Architect 🛠️","C Legend 👑"],ch:["Ch 1: Basics","Ch 2: Loops & Functions","Ch 3: Arrays & Structs","Ch 4: Pointers & Files"],cp:["Novice Cup","Logic Cup","Engine Cup","Legend Cup"]},
-  fr:{dir:"ltr",rk:"Rang",rs:"Reset",tr:"🏆 Trophées et Médailles",sq:"Défi ! 🔥",rv:"👀 Exemple",rn:"Vérifier ▶",dn:"✓ Fait",ph:"Écrivez le code C...",wn:"🎉 Bravo ! +",er:"❌ Indice : ",ok:"✅ Correct !",rks:["Débutant 🌱","Apprenti 💻","Codeur C ⚡","Créateur 🎮","Architecte 🛠️","Légende C 👑"],ch:["Ch 1 : Bases","Ch 2 : Boucles et Fonctions","Ch 3 : Tableaux et Structs","Ch 4 : Pointeurs et Fichiers"],cp:["Coupe Débutant","Coupe Logique","Coupe Moteur","Coupe Légende"]},
-  es:{dir:"ltr",rk:"Rango",rs:"Reset",tr:"🏆 Trofeos y Medallas",sq:"Reto 🔥",rv:"👀 Ejemplo",rn:"Probar ▶",dn:"✓ Hecho",ph:"Escribe código C...",wn:"🎉 ¡Genial! +",er:"❌ Pista: ",ok:"✅ ¡Correcto!",rks:["Novato 🌱","Aprendiz 💻","Coder C ⚡","Game Dev 🎮","Arquitecto 🛠️","Leyenda C 👑"],ch:["Cap 1: Bases","Cap 2: Bucles y Funciones","Cap 3: Arrays y Structs","Cap 4: Punteros y Archivos"],cp:["Copa Novato","Copa Lógica","Copa Motor","Copa Leyenda"]},
-  de:{dir:"ltr",rk:"Rang",rs:"Reset",tr:"🏆 Trophäen & Medaillen",sq:"Challenge 🔥",rv:"👀 Beispiel",rn:"Prüfen ▶",dn:"✓ Fertig",ph:"C-Code eingeben...",wn:"🎉 Super! +",er:"❌ Tipp: ",ok:"✅ Richtig!",rks:["Anfänger 🌱","Lehrling 💻","C-Coder ⚡","Game Dev 🎮","Architekt 🛠️","C-Legende 👑"],ch:["Kap 1: Grundlagen","Kap 2: Schleifen","Kap 3: Arrays & Structs","Kap 4: Zeiger & Dateien"],cp:["Anfänger-Pokal","Logik-Pokal","Engine-Pokal","Legenden-Pokal"]}
+  ar:{dir:"rtl",rk:"الرتبة",rs:"تصفير",tr:"🏆 خزانة كؤوس اللغة",sq:"فهمت، أظهر التحدي 🔥",rv:"👀 المثال",rn:"فحص الكود ▶",dn:"✓ مكتمل",ph:"اكتب الكود هنا...",wn:"🎉 رائع! +",er:"❌ تلميح: ",ok:"✅ صحيح!",rks:["مبتدئ 🌱","متدرب 💻","مبرمج ⚡","محترف 🎮","أسطورة 👑"],cp:["كأس الأساسيات","كأس المنطق","كأس الاحتراف","كأس الأسطورة"]},
+  en:{dir:"ltr",rk:"Rank",rs:"Reset",tr:"🏆 Language Trophies",sq:"Start Challenge 🔥",rv:"👀 Example",rn:"Run Code ▶",dn:"✓ Done",ph:"Write code here...",wn:"🎉 Awesome! +",er:"❌ Hint: ",ok:"✅ Correct!",rks:["Novice 🌱","Coder 💻","Developer ⚡","Pro 🎮","Legend 👑"],cp:["Basics Cup","Logic Cup","Pro Cup","Legend Cup"]},
+  fr:{dir:"ltr",rk:"Rang",rs:"Reset",tr:"🏆 Trophées du Langage",sq:"Défi ! 🔥",rv:"👀 Exemple",rn:"Vérifier ▶",dn:"✓ Fait",ph:"Écrivez le code...",wn:"🎉 Bravo ! +",er:"❌ Indice : ",ok:"✅ Correct !",rks:["Débutant 🌱","Apprenti 💻","Codeur ⚡","Pro 🎮","Légende 👑"],cp:["Coupe Bases","Coupe Logique","Coupe Pro","Coupe Légende"]},
+  es:{dir:"ltr",rk:"Rango",rs:"Reset",tr:"🏆 Trofeos",sq:"Reto 🔥",rv:"👀 Ejemplo",rn:"Probar ▶",dn:"✓ Hecho",ph:"Escribe código...",wn:"🎉 ¡Genial! +",er:"❌ Pista: ",ok:"✅ ¡Correcto!",rks:["Novato 🌱","Aprendiz 💻","Coder ⚡","Pro 🎮","Leyenda 👑"],cp:["Copa Bases","Copa Lógica","Copa Pro","Copa Leyenda"]},
+  de:{dir:"ltr",rk:"Rang",rs:"Reset",tr:"🏆 Trophäen",sq:"Challenge 🔥",rv:"👀 Beispiel",rn:"Prüfen ▶",dn:"✓ Fertig",ph:"Code eingeben...",wn:"🎉 Super! +",er:"❌ Tipp: ",ok:"✅ Richtig!",rks:["Anfänger 🌱","Lehrling 💻","Coder ⚡","Profi 🎮","Legende 👑"],cp:["Basis-Pokal","Logik-Pokal","Profi-Pokal","Legenden-Pokal"]},
+  it:{dir:"ltr",rk:"Grado",rs:"Reset",tr:"🏆 Trofei",sq:"Sfida 🔥",rv:"👀 Esempio",rn:"Esegui ▶",dn:"✓ Fatto",ph:"Scrivi codice...",wn:"🎉 Ottimo! +",er:"❌ Aiuto: ",ok:"✅ Corretto!",rks:["Principiante 🌱","Apprendista 💻","Coder ⚡","Pro 🎮","Leggenda 👑"],cp:["Coppa Basi","Coppa Logica","Coppa Pro","Coppa Leggenda"]},
+  pt:{dir:"ltr",rk:"Nível",rs:"Reset",tr:"🏆 Troféus",sq:"Desafio 🔥",rv:"👀 Exemplo",rn:"Rodar ▶",dn:"✓ Feito",ph:"Escreva código...",wn:"🎉 Incrível! +",er:"❌ Dica: ",ok:"✅ Correto!",rks:["Iniciante 🌱","Aprendiz 💻","Coder ⚡","Pro 🎮","Lenda 👑"],cp:["Taça Básicos","Taça Lógica","Taça Pro","Taça Lenda"]},
+  ru:{dir:"ltr",rk:"Ранг",rs:"Сброс",tr:"🏆 Трофеи",sq:"К задаче 🔥",rv:"👀 Пример",rn:"Проверить ▶",dn:"✓ Готово",ph:"Введите код...",wn:"🎉 Отлично! +",er:"❌ Подсказка: ",ok:"✅ Верно!",rks:["Новичок 🌱","Ученик 💻","Кодер ⚡","Профи 🎮","Легенда 👑"],cp:["Кубок Основ","Кубок Логики","Кубок Профи","Кубок Легенды"]},
+  ja:{dir:"ltr",rk:"ランク",rs:"リセット",tr:"🏆 トロフィー",sq:"挑戦する 🔥",rv:"👀 例",rn:"実行 ▶",dn:"✓ 完了",ph:"コードを入力...",wn:"🎉 素晴らしい！ +",er:"❌ ヒント: ",ok:"✅ 正解！",rks:["初心者 🌱","見習い 💻","開発者 ⚡","プロ 🎮","伝説 👑"],cp:["基本カップ","ロジックカップ","プロカップ","伝説カップ"]},
+  zh:{dir:"ltr",rk:"等级",rs:"重置",tr:"🏆 奖杯陈列室",sq:"开始挑战 🔥",rv:"👀 示例",rn:"检查 ▶",dn:"✓ 完成",ph:"输入代码...",wn:"🎉 太棒了！ +",er:"❌ 提示：",ok:"✅ 正确！",rks:["新手 🌱","学徒 💻","程序员 ⚡","专家 🎮","传奇 👑"],cp:["基础杯","逻辑杯","专家杯","传奇杯"]}
 };
-Object.assign(L10, {
-  it:{dir:"ltr",rk:"Grado",rs:"Reset",tr:"🏆 Trofei e Medaglie",sq:"Sfida 🔥",rv:"👀 Esempio",rn:"Esegui ▶",dn:"✓ Fatto",ph:"Scrivi codice C...",wn:"🎉 Ottimo! +",er:"❌ Aiuto: ",ok:"✅ Corretto!",rks:["Principiante 🌱","Apprendista 💻","Coder C ⚡","Game Dev 🎮","Architetto 🛠️","Leggenda C 👑"],ch:["Cap 1: Basi","Cap 2: Cicli e Funzioni","Cap 3: Array e Struct","Cap 4: Puntatori e File"],cp:["Coppa Base","Coppa Logica","Coppa Engine","Coppa Leggenda"]},
-  pt:{dir:"ltr",rk:"Nível",rs:"Reset",tr:"🏆 Troféus e Medalhas",sq:"Desafio 🔥",rv:"👀 Exemplo",rn:"Rodar ▶",dn:"✓ Feito",ph:"Escreva código C...",wn:"🎉 Incrível! +",er:"❌ Dica: ",ok:"✅ Correto!",rks:["Iniciante 🌱","Aprendiz 💻","Coder C ⚡","Game Dev 🎮","Arquiteto 🛠️","Lenda C 👑"],ch:["Cap 1: Básicos","Cap 2: Loops e Funções","Cap 3: Arrays e Structs","Cap 4: Ponteiros e Arquivos"],cp:["Taça Iniciante","Taça Lógica","Taça Engine","Taça Lenda"]},
-  ru:{dir:"ltr",rk:"Ранг",rs:"Сброс",tr:"🏆 Трофеи и Медали",sq:"К задаче 🔥",rv:"👀 Пример",rn:"Проверить ▶",dn:"✓ Готово",ph:"Введите код C...",wn:"🎉 Отлично! +",er:"❌ Подсказка: ",ok:"✅ Верно!",rks:["Новичок 🌱","Ученик 💻","C-Кодер ⚡","Геймдев 🎮","Архитектор 🛠️","Легенда C 👑"],ch:["Гл 1: Основы","Гл 2: Циклы и функции","Гл 3: Массивы и структуры","Гл 4: Указатели и файлы"],cp:["Кубок Новичка","Кубок Логики","Кубок Движка","Кубок Легенды"]},
-  ja:{dir:"ltr",rk:"ランク",rs:"リセット",tr:"🏆 トロフィーとメダル",sq:"挑戦する 🔥",rv:"👀 例を見る",rn:"実行 ▶",dn:"✓ 完了",ph:"Cコードを入力...",wn:"🎉 素晴らしい！ +",er:"❌ ヒント: ",ok:"✅ 正解！",rks:["初心者 🌱","見習い 💻","C開発者 ⚡","ゲーム開発 🎮","設計者 🛠️","Cの伝説 👑"],ch:["第1章：基本","第2章：ループと関数","第3章：配列と構造体","第4章：ポインタとファイル"],cp:["初心者カップ","ロジックカップ","エンジンカップ","伝説カップ"]},
-  zh:{dir:"ltr",rk:"等级",rs:"重置",tr:"🏆 奖杯与奖牌",sq:"开始挑战 🔥",rv:"👀 查看示例",rn:"检查代码 ▶",dn:"✓ 完成",ph:"输入 C 代码...",wn:"🎉 太棒了！ +",er:"❌ 提示：",ok:"✅ 正确！",rks:["新手 🌱","学徒 💻","C程序员 ⚡","游戏开发 🎮","架构师 🛠️","C语言传奇 👑"],ch:["第1章：基础","第2章：循环与函数","第3章：数组与结构体","第4章：指针与文件"],cp:["新手杯","逻辑杯","引擎杯","传奇杯"]}
-});
-const Q = [
-  {ch:0,t:{ar:"1. المتغيرات",en:"1. Variables",fr:"1. Variables"},xp:50,m:"🥉#1",d:{ar:"نستخدم int للأرقام الصحيحة وننهي بـ ;",en:"Use int for integers and end with ;",fr:"Utilisez int et terminez par ;"},c:"int x = 10;",tp:"c",q:{ar:"أنشئ متغيراً صحيحاً lives بقيمة 3:",en:"Create int lives = 3:",fr:"Créez int lives = 3 :"},chk:v=>/^int\s+lives\s*=\s*3\s*;$/.test(v.trim()),h:"int lives = 3;"},
-  {ch:0,t:{ar:"2. الجمع",en:"2. Math",fr:"2. Calcul"},xp:60,m:"🥉#2",d:{ar:"يمكن زيادة قيمة المتغير بسهولة.",en:"Increase a variable value easily.",fr:"Augmentez une variable facilement."},c:"x = x + 5;",tp:"c",q:{ar:"زد قيمة speed بمقدار 10:",en:"Increase speed by 10:",fr:"Augmentez speed de 10 :"},chk:v=>/^(speed\s*=\s*speed\s*\+\s*10|speed\s*\+=\s*10)\s*;$/.test(v.trim()),h:"speed = speed + 10;"},
-  {ch:0,t:{ar:"3. شرط المقارنة",en:"3. Comparison",fr:"3. Comparaison"},xp:70,m:"🥉#3",d:{ar:"للمقارنة نستخدم == وليس = واحدة.",en:"Use == for comparison.",fr:"Utilisez == pour comparer."},c:"if (hp == 0) { }",tp:"m",q:{ar:"ما الخطأ في if (x = 10) ؟",en:"Error in if (x = 10)?",fr:"Erreur dans if (x = 10) ?"},op:["Use == instead of =","Missing ;","No error"],an:0,h:"=="},
-  {ch:0,t:{ar:"4. كتابة شرط if",en:"4. Write IF",fr:"4. Écrire IF"},xp:90,m:"🥉#4",d:{ar:"تأكد من كتابة الأقواس { } والفاصلة ;",en:"Remember braces { } and semicolon ;",fr:"N'oubliez pas { } et ;"},c:"if (x > 600) { x = 0; }",tp:"c",q:{ar:"إذا كان y أصغر من 0 اجعل y يساوي 0:",en:"If y < 0 set y = 0:",fr:"Si y < 0 mettez y = 0 :"},chk:v=>v.replace(/\s+/g,'')==="if(y<0){y=0;}",h:"if (y < 0) { y = 0; }"},
-  {ch:1,t:{ar:"5. حلقة while",en:"5. While Loop",fr:"5. Boucle While"},xp:100,m:"🥈#5",d:{ar:"تستمر while طالما الشرط صحيح.",en:"while runs while condition is true.",fr:"while tourne tant que vrai."},c:"while (hp > 0) { }",tp:"m",q:{ar:"متى تتوقف while(hp > 0) ؟",en:"When does while(hp > 0) stop?",fr:"Quand s'arrête while(hp > 0) ?"},op:["When hp <= 0","Never","After 5s"],an:0,h:"hp <= 0"},
-  {ch:1,t:{ar:"6. حلقة for",en:"6. For Loop",fr:"6. Boucle For"},xp:110,m:"🥈#6",d:{ar:"تكرر الكود بعدد محدد.",en:"Repeats code a fixed number of times.",fr:"Répète le code N fois."},c:"for (int i = 0; i < 5; i++) { }",tp:"c",q:{ar:"اكتب حلقة for من int i=0 حتى i<10 مع i++ وأقواس {}:",en:"Write for loop from int i=0 to i<10 with i++ and {}:",fr:"Écrivez for de int i=0 à i<10 avec i++ et {} :"},chk:v=>v.replace(/\s+/g,'')==="for(inti=0;i<10;i++){}",h:"for (int i = 0; i < 10; i++) { }"},
-  {ch:1,t:{ar:"7. الدوال void",en:"7. Void Functions",fr:"7. Fonctions Void"},xp:120,m:"🥈#7",d:{ar:"دالة تنفذ أوامر دون إرجاع قيمة.",en:"Function that returns nothing.",fr:"Fonction sans valeur de retour."},c:"void draw() { }",tp:"c",q:{ar:"أنشئ دالة فارغة void اسمها jump:",en:"Create empty void function jump:",fr:"Créez fonction void jump :"},chk:v=>v.replace(/\s+/g,'')==="voidjump(){}",h:"void jump() { }"},
-  {ch:1,t:{ar:"8. إرجاع القيم",en:"8. Return Values",fr:"8. Return"},xp:130,m:"🥈#8",d:{ar:"نستخدم return لإرجاع رقم.",en:"Use return to send back a value.",fr:"Utilisez return pour renvoyer."},c:"int getNum() { return 5; }",tp:"m",q:{ar:"ما نوع الدالة التي ترجع رقماً صحيحاً؟",en:"Return type for integers?",fr:"Type de retour pour entier ?"},op:["void","int","char"],an:1,h:"int"}
-];
-Q.push(
-  {ch:2,t:{ar:"9. المصفوفات",en:"9. Arrays",fr:"9. Tableaux"},xp:140,m:"🥇#9",d:{ar:"تبدأ المصفوفات دائماً من الصفر.",en:"Arrays always start at index 0.",fr:"Les tableaux commencent à 0."},c:"int a = {5, 10, 15};",tp:"m",q:{ar:"في int x = {7, 8, 9}; ما قيمة x ؟",en:"In int x = {7, 8, 9}; what is x?",fr:"Dans int x = {7, 8, 9}; valeur de x ?"},op:["7","8","9"],an:2,h:"9"},
-  {ch:2,t:{ar:"10. النصوص",en:"10. Strings",fr:"10. Chaînes"},xp:150,m:"🥇#10",d:{ar:"النص هو مصفوفة حروف char[].",en:"Strings are char arrays.",fr:"Chaînes = tableaux char[]."},c:'char t[] = "Game";',tp:"c",q:{ar:'أنشئ char name[] بقيمة "Hero":',en:'Create char name[] = "Hero":',fr:'Créez char name[] = "Hero" :'},chk:v=>v.replace(/\s+/g,'')==='charname[]="Hero";',h:'char name[] = "Hero";'},
-  {ch:2,t:{ar:"11. الهياكل Structs",en:"11. Structs",fr:"11. Structures"},xp:170,m:"🥇#11",d:{ar:"تجمع خصائص الكائن في نوع واحد.",en:"Groups object properties together.",fr:"Regroupe les propriétés d'un objet."},c:"struct Box { int x; };",tp:"c",q:{ar:"أنشئ struct Coin بداخله int value:",en:"Create struct Coin with int value:",fr:"Créez struct Coin avec int value :"},chk:v=>v.replace(/\s+/g,'')==="structCoin{intvalue;};",h:"struct Coin { int value; };"},
-  {ch:2,t:{ar:"12. مصفوفة الكائنات",en:"12. Object Arrays",fr:"12. Objets"},xp:190,m:"🥇#12",d:{ar:"نستخدم النقطة للوصول لخصائص الكائن.",en:"Use dot to access struct fields.",fr:"Utilisez le point pour accéder."},c:"coins.value = 50;",tp:"m",q:{ar:"كيف نغير x لأول كائن في objs ؟",en:"Set x of first object in objs?",fr:"Modifier x du 1er objet objs ?"},op:["objs.x = 10;","objs.x = 10;","objs->x = 10;"],an:0,h:"objs.x = 10;"},
-  {ch:3,t:{ar:"13. المؤشرات",en:"13. Pointers",fr:"13. Pointeurs"},xp:210,m:"💎#13",d:{ar:"المؤشر * يحفظ عنوان المتغير &.",en:"Pointer * stores address &.",fr:"Pointeur * stocke adresse &."},c:"int *p = &x;",tp:"c",q:{ar:"أنشئ int *ptr يشير لعنوان score:",en:"Create int *ptr pointing to &score:",fr:"Créez int *ptr vers &score :"},chk:v=>v.replace(/\s+/g,'')==="int*ptr=&score;",h:"int *ptr = &score;"},
-  {ch:3,t:{ar:"14. التعديل بالمؤشر",en:"14. Dereference",fr:"14. Déréférencer"},xp:230,m:"💎#14",d:{ar:"وضع * قبل المؤشر يعدل القيمة الأصلية.",en:"* before pointer edits original value.",fr:"* modifie la valeur originale."},c:"*p = 99;",tp:"c",q:{ar:"باستخدام *ptr اجعل القيمة 0:",en:"Set *ptr value to 0:",fr:"Mettez *ptr à 0 :"},chk:v=>v.replace(/\s+/g,'')==="*ptr=0;",h:"*ptr = 0;"},
-  {ch:3,t:{ar:"15. الذاكرة malloc",en:"15. malloc",fr:"15. malloc"},xp:250,m:"💎#15",d:{ar:"تحجز مساحة في الذاكرة أثناء التشغيل.",en:"Allocates dynamic memory.",fr:"Alloue de la mémoire dynamique."},c:"malloc(sizeof(int));",tp:"m",q:{ar:"ما وظيفة sizeof(int) ؟",en:"What does sizeof(int) return?",fr:"Que retourne sizeof(int) ?"},op:["Byte size of int","Delete variable","Print"],an:0,h:"size"},
-  {ch:3,t:{ar:"16. الملفات Files",en:"16. File I/O",fr:"16. Fichiers"},xp:300,m:"👑#16",d:{ar:"لحفظ مراحل لعبتك في ملف.",en:"Save game levels to a file.",fr:"Sauvegarder niveaux en fichier."},c:'fopen("map.txt", "w");',tp:"m",q:{ar:'ماذا يعني "w" في fopen ؟',en:'What does "w" mean?',fr:'Que signifie "w" ?'},op:["Write mode","Read mode","Delete"],an:0,h:"Write"}
-);
-let st = JSON.parse(localStorage.getItem('cq_v8')) || { xp: 0, done: [], lang: 'ar' };
-const cReq = new Array(3, 7, 11, 15), cIco = ["🥉","🥈","🥇","🏆"];
+const DB = {
+  c: {
+    name: "⚙️ C Language",
+    q: [
+      {t:{ar:"1. المتغيرات",en:"1. Variables",fr:"1. Variables"},xp:50,m:"🥉C1",d:{ar:"نستخدم int للأرقام الصحيحة وننهي بـ ;",en:"Use int and end with ;",fr:"Utilisez int et ;"},c:"int x = 10;",tp:"c",q:{ar:"أنشئ int lives بقيمة 3:",en:"Create int lives = 3:",fr:"Créez int lives = 3 :"},chk:v=>/^int\s+lives\s*=\s*3\s*;$/.test(v.trim()),h:"int lives = 3;"},
+      {t:{ar:"2. الشروط if",en:"2. IF Condition",fr:"2. Condition IF"},xp:70,m:"🥉C2",d:{ar:"تأكد من الأقواس { } والفاصلة ;",en:"Use braces { } and ;",fr:"Utilisez { } et ;"},c:"if (x > 600) { x = 0; }",tp:"c",q:{ar:"إذا كان y أصغر من 0 اجعل y يساوي 0:",en:"If y < 0 set y = 0:",fr:"Si y < 0 mettez y = 0 :"},chk:v=>v.replace(/\s+/g,'')==="if(y<0){y=0;}",h:"if (y < 0) { y = 0; }"},
+      {t:{ar:"3. حلقة while",en:"3. While Loop",fr:"3. Boucle While"},xp:90,m:"🥈C3",d:{ar:"تستمر while طالما الشرط صحيح.",en:"while runs while true.",fr:"while tourne tant que vrai."},c:"while (hp > 0) { }",tp:"m",q:{ar:"متى تتوقف while(hp > 0) ؟",en:"When does while(hp > 0) stop?",fr:"Quand s'arrête while(hp > 0) ?"},op:["When hp <= 0","Never","After 5s"],an:0,h:"hp <= 0"},
+      {t:{ar:"4. حلقة for",en:"4. For Loop",fr:"4. Boucle For"},xp:110,m:"🥈C4",d:{ar:"تجمع البداية والشرط والزيادة.",en:"Start, condition, increment.",fr:"Début, condition, incrément."},c:"for (int i = 0; i < 5; i++) { }",tp:"c",q:{ar:"اكتب for من int i=0 حتى i<10 مع i++ وأقواس {}:",en:"Write for from int i=0 to i<10 with i++ and {}:",fr:"Écrivez for de int i=0 à i<10 avec i++ et {} :"},chk:v=>v.replace(/\s+/g,'')==="for(inti=0;i<10;i++){}",h:"for (int i = 0; i < 10; i++) { }"},
+      {t:{ar:"5. الدوال void",en:"5. Void Functions",fr:"5. Fonctions Void"},xp:130,m:"🥇C5",d:{ar:"دالة تنفذ أوامر دون إرجاع رقم.",en:"Function with no return value.",fr:"Fonction sans retour."},c:"void draw() { }",tp:"c",q:{ar:"أنشئ دالة void اسمها jump:",en:"Create void function jump:",fr:"Créez fonction void jump :"},chk:v=>v.replace(/\s+/g,'')==="voidjump(){}",h:"void jump() { }"},
+      {t:{ar:"6. الهياكل Structs",en:"6. Structs",fr:"6. Structures"},xp:160,m:"🥇C6",d:{ar:"تجمع خصائص الكائن في نوع واحد.",en:"Groups object fields together.",fr:"Regroupe les propriétés."},c:"struct Box { int x; };",tp:"c",q:{ar:"أنشئ struct Coin بداخله int value:",en:"Create struct Coin with int value:",fr:"Créez struct Coin avec int value :"},chk:v=>v.replace(/\s+/g,'')==="structCoin{intvalue;};",h:"struct Coin { int value; };"},
+      {t:{ar:"7. المؤشرات Pointers",en:"7. Pointers",fr:"7. Pointeurs"},xp:200,m:"💎C7",d:{ar:"المؤشر * يحفظ عنوان المتغير &.",en:"Pointer * stores address &.",fr:"Pointeur * stocke adresse &."},c:"int *p = &x;",tp:"c",q:{ar:"أنشئ int *ptr يشير لعنوان score:",en:"Create int *ptr pointing to &score:",fr:"Créez int *ptr vers &score :"},chk:v=>v.replace(/\s+/g,'')==="int*ptr=&score;",h:"int *ptr = &score;"},
+      {t:{ar:"8. الملفات Files",en:"8. File I/O",fr:"8. Fichiers"},xp:250,m:"👑C8",d:{ar:"لحفظ مراحل لعبتك في ملف.",en:"Save levels to a file.",fr:"Sauvegarder en fichier."},c:'fopen("map.txt", "w");',tp:"m",q:{ar:'ماذا يعني "w" في fopen ؟',en:'What does "w" mean?',fr:'Que signifie "w" ?'},op:["Write mode","Read mode","Delete"],an:0,h:"Write"}
+    ]
+  },
+  py: {
+    name: "🐍 Python",
+    q: [
+      {t:{ar:"1. المتغيرات في بايثون",en:"1. Python Variables",fr:"1. Variables Python"},xp:50,m:"🥉P1",d:{ar:"في بايثون لا نكتب نوع المتغير ولا نضع فاصلة منقوطة!",en:"No type keyword and no semicolon needed!",fr:"Pas de type ni de point-virgule !"},c:"score = 100",tp:"c",q:{ar:"أنشئ متغيراً اسمه speed بقيمة 25:",en:"Create variable speed with value 25:",fr:"Créez speed égal à 25 :"},chk:v=>/^speed\s*=\s*25$/.test(v.trim()),h:"speed = 25"},
+      {t:{ar:"2. الطباعة print",en:"2. Print Output",fr:"2. Afficher print"},xp:70,m:"🥉P2",d:{ar:"نستخدم print() لعرض النصوص على الشاشة.",en:"Use print() to display text.",fr:"Utilisez print() pour afficher."},c:'print("Hello")',tp:"c",q:{ar:'اطبع كلمة "Game" باستخدام print:',en:'Print "Game" using print:',fr:'Affichez "Game" avec print :'},chk:v=>v.replace(/\s+/g,'')==='print("Game")'||v.replace(/\s+/g,'')==="print('Game')",h:'print("Game")'},
+      {t:{ar:"3. الشروط if",en:"3. IF Statement",fr:"3. Condition IF"},xp:90,m:"🥈P3",d:{ar:"نضع نقطتين : في نهاية سطر if في بايثون.",en:"End the if line with a colon :",fr:"Terminez la ligne if par :"},c:"if x > 10:\n    x = 0",tp:"m",q:{ar:"ما الرمز الإجباري في نهاية سطر if في بايثون؟",en:"Required symbol at end of Python if?",fr:"Symbole obligatoire à la fin de if ?"},op:[": (Colon)","; (Semicolon)","{ } (Braces)"],an:0,h:":"},
+      {t:{ar:"4. حلقة for",en:"4. For Loop",fr:"4. Boucle For"},xp:110,m:"🥈P4",d:{ar:"نستخدم range(5) للتكرار 5 مرات.",en:"Use range(5) to loop 5 times.",fr:"Utilisez range(5) pour 5 tours."},c:"for i in range(5):\n    print(i)",tp:"m",q:{ar:"كم مرة تتكرر for i in range(3): ؟",en:"How many times does range(3) loop?",fr:"Combien de tours fait range(3) ?"},op:["3 times","2 times","4 times"],an:0,h:"3"},
+      {t:{ar:"5. القوائم Lists",en:"5. Lists",fr:"5. Listes"},xp:130,m:"🥇P5",d:{ar:"القائمة تجمع عناصر كثيرة بين أقواس مربعة.",en:"Lists hold items in square brackets.",fr:"Les listes utilisent des crochets."},c:"items = [10, 20, 30]",tp:"m",q:{ar:"كيف نضيف عنصراً جديداً لقائمة items ؟",en:"How to add an item to a list?",fr:"Comment ajouter à une liste ?"},op:["items.append(40)","items.push(40)","items.add(40)"],an:0,h:"append"},
+      {t:{ar:"6. الدوال def",en:"6. Functions def",fr:"6. Fonctions def"},xp:160,m:"🥇P6",d:{ar:"نستخدم كلمة def لتعريف دالة في بايثون.",en:"Use def to define a function.",fr:"Utilisez def pour créer une fonction."},c:"def jump():\n    pass",tp:"c",q:{ar:"اكتب رأس دالة اسمها start بدون مدخلات (مع النقطتين :):",en:"Write function header named start with colon :",fr:"Écrivez l'en-tête def start avec :"},chk:v=>v.replace(/\s+/g,'')==="defstart():",h:"def start():"},
+      {t:{ar:"7. القواميس Dictionaries",en:"7. Dictionaries",fr:"7. Dictionnaires"},xp:200,m:"💎P7",d:{ar:"تخزن البيانات على شكل مفتاح وقيمة.",en:"Stores key-value pairs.",fr:"Stocke clé et valeur."},c:'player = {"hp": 100}',tp:"m",q:{ar:"ما نوع الأقواس المستخدمة في القاموس؟",en:"Which brackets are used for dicts?",fr:"Quelles accolades pour un dict ?"},op:["{ }","( )","< >"],an:0,h:"{ }"},
+      {t:{ar:"8. الكلاسات Classes",en:"8. Classes (OOP)",fr:"8. Classes"},xp:250,m:"👑P8",d:{ar:"نستخدم class لبناء كائنات الألعاب في بايثون.",en:"Use class to build game objects.",fr:"Utilisez class pour les objets."},c:"class Enemy:\n    hp = 50",tp:"c",q:{ar:"اكتب رأس كلاس اسمه Player (مع النقطتين :):",en:"Write class header named Player with colon :",fr:"Écrivez class Player avec :"},chk:v=>v.replace(/\s+/g,'')==="classPlayer:",h:"class Player:"}
+    ]
+  }
+};
+DB.js = {
+  name: "🟨 JavaScript",
+  q: [
+    {t:{ar:"1. المتغيرات let",en:"1. Variables (let)",fr:"1. Variables (let)"},xp:50,m:"🥉J1",d:{ar:"نستخدم let لإنشاء متغير قابل للتغيير.",en:"Use let to create a variable.",fr:"Utilisez let pour une variable."},c:"let score = 0;",tp:"c",q:{ar:"أنشئ متغيراً let اسمه level بقيمة 1:",en:"Create let level = 1:",fr:"Créez let level = 1 :"},chk:v=>/^let\s+level\s*=\s*1\s*;?$/.test(v.trim()),h:"let level = 1;"},
+    {t:{ar:"2. الثوابت const",en:"2. Constants (const)",fr:"2. Constantes (const)"},xp:70,m:"🥉J2",d:{ar:"نستخدم const للقيم التي لا تتغير.",en:"Use const for fixed values.",fr:"Utilisez const pour valeurs fixes."},c:"const MAX_HP = 100;",tp:"m",q:{ar:"هل يمكن تغيير قيمة متغير const لاحقاً؟",en:"Can a const variable be reassigned?",fr:"Peut-on modifier une const ?"},op:["No, never","Yes anytime","Only numbers"],an:0,h:"No"},
+    {t:{ar:"3. الشروط === ",en:"3. Strict Equality ===",fr:"3. Égalité ==="},xp:90,m:"🥈J3",d:{ar:"في JS نفضل === للمقارنة الدقيقة.",en:"Prefer === for strict comparison.",fr:"Préférez === pour comparer."},c:"if (x === 0) { }",tp:"c",q:{ar:"اكتب شرطاً: إذا كان hp يساوي 0 اجعل alive = false:",en:"If hp === 0 set alive = false:",fr:"Si hp === 0 mettez alive = false :"},chk:v=>v.replace(/\s+/g,'').replace(/;/g,'')==="if(hp===0){alive=false}",h:"if (hp === 0) { alive = false; }"},
+    {t:{ar:"4. الدوال function",en:"4. Functions",fr:"4. Fonctions"},xp:110,m:"🥈J4",d:{ar:"نكتب function ثم اسم الدالة.",en:"Write function followed by name.",fr:"Écrivez function puis le nom."},c:"function play() { }",tp:"c",q:{ar:"أنشئ دالة فارغة function اسمها stop:",en:"Create empty function stop:",fr:"Créez function stop :"},chk:v=>v.replace(/\s+/g,'')==="functionstop(){}",h:"function stop() { }"},
+    {t:{ar:"5. المصفوفات Arrays",en:"5. Arrays",fr:"5. Tableaux"},xp:130,m:"🥇J5",d:{ar:"تستخدم push لإضافة عنصر في النهاية.",en:"Use push() to add to end.",fr:"Utilisez push() pour ajouter."},c:"let a = [1, 2];\na.push(3);",tp:"m",q:{ar:"ما الدالة التي تضيف عنصراً لنهاية مصفوفة JS؟",en:"Which method adds to end of JS array?",fr:"Méthode pour ajouter à la fin ?"},op:["push()","append()","insert()"],an:0,h:"push()"},
+    {t:{ar:"6. الكائنات Objects",en:"6. Objects",fr:"6. Objets"},xp:160,m:"🥇J6",d:{ar:"الكائن يجمع الخصائص داخل { }.",en:"Objects group properties in { }.",fr:"Les objets groupent dans { }."},c:"let p = { x: 10, y: 20 };",tp:"m",q:{ar:"كيف نصل لقيمة x داخل الكائن p ؟",en:"How to access x inside object p?",fr:"Comment lire x dans p ?"},op:["p.x","p->x","p::x"],an:0,h:"p.x"},
+    {t:{ar:"7. التعامل مع الصفحة DOM",en:"7. DOM Selection",fr:"7. Sélection DOM"},xp:200,m:"💎J7",d:{ar:"نستخدم document.getElementById للتحكم بعناصر HTML.",en:"Use getElementById to control HTML.",fr:"Utilisez getElementById."},c:'document.getElementById("xp");',tp:"m",q:{ar:"ما الكائن الذي يمثل صفحة الويب في JS؟",en:"Which object represents the webpage?",fr:"Quel objet représente la page ?"},op:["document","window.c","html_file"],an:0,h:"document"},
+    {t:{ar:"8. الحفظ المحلي localStorage",en:"8. LocalStorage",fr:"8. LocalStorage"},xp:250,m:"👑J8",d:{ar:"يحفظ بيانات لعبتك في المتصفح.",en:"Saves game data in browser.",fr:"Sauvegarde dans le navigateur."},c:'localStorage.setItem("xp", 50);',tp:"m",q:{ar:"ما الدالة التي تقرأ البيانات من localStorage؟",en:"Which method reads from localStorage?",fr:"Méthode pour lire localStorage ?"},op:["getItem()","readItem()","load()"],an:0,h:"getItem()"}
+  ]
+};
 
-
+DB.cpp = {
+  name: "🔷 C++",
+  q: [
+    {t:{ar:"1. الطباعة cout",en:"1. Output cout",fr:"1. Affichage cout"},xp:50,m:"🥉X1",d:{ar:"في C++ نستخدم std::cout << للطباعة.",en:"Use std::cout << to print.",fr:"Utilisez std::cout <<."},c:'std::cout << "Hi";',tp:"m",q:{ar:"أي رمز يستخدم مع cout للطباعة؟",en:"Which operator is used with cout?",fr:"Quel opérateur avec cout ?"},op:["<<",">>","=="],an:0,h:"<<"},
+    {t:{ar:"2. المتغيرات bool",en:"2. Boolean bool",fr:"2. Booléen bool"},xp:70,m:"🥉X2",d:{ar:"النوع bool يأخذ true أو false.",en:"bool holds true or false.",fr:"bool prend true ou false."},c:"bool alive = true;",tp:"c",q:{ar:"أنشئ متغيراً bool اسمه win بقيمة true:",en:"Create bool win = true:",fr:"Créez bool win = true :"},chk:v=>/^bool\s+win\s*=\s*true\s*;$/.test(v.trim()),h:"bool win = true;"},
+    {t:{ar:"3. الكلاسات Class",en:"3. Classes",fr:"3. Classes"},xp:90,m:"🥈X3",d:{ar:"C++ تضيف الكلاسات إلى لغة C لصنع محركات ضخمة.",en:"C++ adds classes to C for huge engines.",fr:"C++ ajoute les classes au C."},c:"class Hero {\npublic:\n    int hp;\n};",tp:"c",q:{ar:"أنشئ class اسمه Game فارغاً مع الفاصلة المنقوطة }; :",en:"Create empty class Game with }; :",fr:"Créez class Game vide avec }; :"},chk:v=>v.replace(/\s+/g,'')==="classGame{};",h:"class Game { };"},
+    {t:{ar:"4. المراجع References &",en:"4. References &",fr:"4. Références &"},xp:110,m:"🥈X4",d:{ar:"المرجع & يعطي اسماً بديلاً لنفس المتغير.",en:"Reference & aliases a variable.",fr:"La référence & crée un alias."},c:"int &ref = x;",tp:"m",q:{ar:"ما الرمز الذي ينشئ مرجعاً في C++؟",en:"Which symbol creates a reference?",fr:"Quel symbole crée une référence ?"},op:["&","*","@"],an:0,h:"&"},
+    {t:{ar:"5. المتجهات std::vector",en:"5. std::vector",fr:"5. std::vector"},xp:130,m:"🥇X5",d:{ar:"vector هو مصفوفة ذكية يتغير حجمها تلقائياً!",en:"vector is a dynamic resizable array!",fr:"vector est un tableau dynamique !"},c:"std::vector<int> v;",tp:"m",q:{ar:"كيف نضيف عنصراً لـ vector في C++؟",en:"How to add an item to std::vector?",fr:"Comment ajouter à std::vector ?"},op:["push_back()","append()","add()"],an:0,h:"push_back()"},
+    {t:{ar:"6. الباني Constructor",en:"6. Constructor",fr:"6. Constructeur"},xp:160,m:"🥇X6",d:{ar:"دالة داخل الكلاس تحمل نفس اسمه وتعمل عند إنشائه.",en:"Runs automatically when object is created.",fr:"S'exécute à la création de l'objet."},c:"class Box { public: Box() {} };",tp:"m",q:{ar:"ما اسم دالة الباني لكلاس اسمه Player ؟",en:"Constructor name for class Player?",fr:"Nom du constructeur de Player ?"},op:["Player()","init()","create()"],an:0,h:"Player()"},
+    {t:{ar:"7. المؤشرات الذكية",en:"7. Smart Pointers",fr:"7. Pointeurs Intelligents"},xp:200,m:"💎X7",d:{ar:"unique_ptr يحذف الذاكرة تلقائياً لمنع التسريب.",en:"unique_ptr frees memory automatically.",fr:"unique_ptr libère la mémoire seul."},c:"std::unique_ptr<int> p;",tp:"m",q:{ar:"ما فائدة unique_ptr في محركات الألعاب؟",en:"Why use unique_ptr in game engines?",fr:"Pourquoi unique_ptr ?"},op:["Prevents memory leaks","Draws 3D","Plays audio"],an:0,h:"Memory"},
+    {t:{ar:"8. مساحة الأسماء namespace",en:"8. Namespaces",fr:"8. Namespaces"},xp:250,m:"👑X8",d:{ar:"تمنع تضارب أسماء الدوال في المشاريع الكبيرة.",en:"Prevents name collisions in big codebases.",fr:"Évite les conflits de noms."},c:"namespace Engine { }",tp:"c",q:{ar:"أنشئ namespace فارغاً اسمه Core:",en:"Create empty namespace Core:",fr:"Créez namespace Core vide :"},chk:v=>v.replace(/\s+/g,'')==="namespaceCore{}",h:"namespace Core { }"}
+  ]
+};
+let st = JSON.parse(localStorage.getItem('codequest_v1')) || { lang: 'ar', cur: 'c', prog: { c:[], py:[], js:[], cpp:[] }, xp: { c:0, py:0, js:0, cpp:0 } };
+const cReq = new Array(1, 3, 5, 7), cIco = ["🥉","🥈","🥇","🏆"];
 
 function setLang(l) { st.lang = l; save(); }
+function setProg(p) { st.cur = p; save(); }
 function beep(ok) {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -120,7 +148,7 @@ function beep(ok) {
     g.gain.setValueAtTime(0.1, ctx.currentTime); o.start(); o.stop(ctx.currentTime + 0.15);
   } catch(e){}
 }
-function save() { localStorage.setItem('cq_v8', JSON.stringify(st)); draw(); }
+function save() { localStorage.setItem('codequest_v1', JSON.stringify(st)); draw(); }
 function toast(m, err) {
   beep(!err); const el = document.getElementById('msg');
   el.style.background = err ? 'var(--red)' : 'var(--gold)'; el.style.color = err ? '#fff' : '#000';
@@ -128,56 +156,55 @@ function toast(m, err) {
 }
 function showQ(i) { document.getElementById('s'+i).style.display='none'; document.getElementById('q'+i).style.display='block'; }
 function showS(i) { document.getElementById('q'+i).style.display='none'; document.getElementById('s'+i).style.display='block'; }
+
 function win(i) {
-  const L = L10[st.lang] || L10.en;
-  if(!st.done.includes(i)) {
-    st.done.push(i); st.xp += Q[i].xp;
+  const L = L10[st.lang] || L10.en, P = st.cur, Q = DB[P].q;
+  if(!st.prog[P].includes(i)) {
+    st.prog[P].push(i); st.xp[P] += Q[i].xp;
     const ci = cReq.indexOf(i);
     toast(ci !== -1 ? "🏆 " + L.cp[ci] + " +" + Q[i].xp + " XP!" : L.wn + Q[i].xp + " XP | " + Q[i].m);
     save();
   } else toast(L.ok);
 }
-function chkM(i, o) { const L = L10[st.lang] || L10.en; o === Q[i].an ? win(i) : toast(L.er + Q[i].h, true); }
-function chkC(i) { const L = L10[st.lang] || L10.en; Q[i].chk(document.getElementById('in'+i).value) ? win(i) : toast(L.er + Q[i].h, true); }
-function reset() { if(confirm('Reset progress?')){ st.xp=0; st.done=[]; save(); } }
+function chkM(i, o) { const L = L10[st.lang] || L10.en, Q = DB[st.cur].q; o === Q[i].an ? win(i) : toast(L.er + Q[i].h, true); }
+function chkC(i) { const L = L10[st.lang] || L10.en, Q = DB[st.cur].q; Q[i].chk(document.getElementById('in'+i).value) ? win(i) : toast(L.er + Q[i].h, true); }
+function reset() { if(confirm('Reset current language progress?')){ st.xp[st.cur]=0; st.prog[st.cur]=[]; save(); } }
 function tr(o) { return o[st.lang] || o.en; }
 
 function draw() {
-  const L = L10[st.lang] || L10.en;
+  const L = L10[st.lang] || L10.en, P = st.cur, Q = DB[P].q, done = st.prog[P];
   document.getElementById('htmlTag').dir = L.dir;
   document.getElementById('htmlTag').lang = st.lang;
   document.getElementById('langSel').value = st.lang;
   document.getElementById('trank').innerText = L.rk;
   document.getElementById('treset').innerText = L.rs;
-  document.getElementById('ttrophy').innerText = L.tr;
-  document.getElementById('xp').innerText = st.xp;
-  document.getElementById('mcnt').innerText = st.done.length;
-  document.getElementById('rank').innerText = L.rks[Math.min(L.rks.length-1, Math.floor(st.done.length / 3))];
-  document.getElementById('pbar').style.width = (st.done.length / Q.length * 100) + '%';
+  document.getElementById('ttrophy').innerText = L.tr + " (" + DB[P].name + ")";
+  document.getElementById('xp').innerText = st.xp[P];
+  document.getElementById('mcnt').innerText = done.length;
+  document.getElementById('rank').innerText = L.rks[Math.min(L.rks.length-1, Math.floor(done.length / 2))];
+  document.getElementById('pbar').style.width = (done.length / Q.length * 100) + '%';
+
+  document.getElementById('ptabs').innerHTML = Object.keys(DB).map(k =>
+    `<button class="ptab ${k===P?'act':''}" onclick="setProg('${k}')">${DB[k].name}</button>`
+  ).join('');
 
   document.getElementById('cups').innerHTML = cReq.map((r, idx) =>
-    `<div class="cup ${st.done.includes(r)?'win':''}"><div style="font-size:28px">${cIco[idx]}</div><b>${L.cp[idx]}</b></div>`
+    `<div class="cup ${done.includes(r)?'win':''}"><div style="font-size:28px">${cIco[idx]}</div><b>${L.cp[idx]}</b></div>`
   ).join('');
   document.getElementById('medals').innerHTML = Q.map((x, i) =>
-    `<div class="medal ${st.done.includes(i)?'win':''}">${x.m}</div>`
+    `<div class="medal ${done.includes(i)?'win':''}">${x.m}</div>`
   ).join('');
 
-  let html = '';
-  L.ch.forEach((ct, ci) => {
-    html += `<div class="ch">${ct}</div>`;
-    Q.forEach((x, i) => {
-      if(x.ch !== ci) return;
-      const ok = st.done.includes(i), open = i === 0 || st.done.includes(i-1);
-      const inp = x.tp === 'm'
-        ? x.op.map((o, oi) => `<button class="opt" onclick="chkM(${i},${oi})">${o}</button>`).join('')
-        : `<textarea id="in${i}" placeholder="${L.ph}"></textarea><button class="btn" onclick="chkC(${i})">${L.rn}</button>`;
-      html += `<div class="card ${ok?'done':''} ${!open?'locked':''} ${i===st.done.length?'active':''}">
-        <div class="head" onclick="this.parentElement.classList.toggle('active')"><b>${open?'':'🔒 '}${tr(x.t)}</b><span style="color:var(--gold)">${ok?L.dn:'+'+x.xp+' XP'}</span></div>
-        <div class="body"><div id="s${i}"><p>${tr(x.d)}</p><pre>${x.c}</pre><button class="btn blue" onclick="showQ(${i})">${L.sq}</button></div>
-        <div id="q${i}" class="quiz"><p><b>${tr(x.q)}</b></p>${inp}<button class="btn ghost" onclick="showS(${i})">${L.rv}</button></div></div></div>`;
-    });
-  });
-  document.getElementById('list').innerHTML = html;
+  document.getElementById('list').innerHTML = Q.map((x, i) => {
+    const ok = done.includes(i), open = i === 0 || done.includes(i-1);
+    const inp = x.tp === 'm'
+      ? x.op.map((o, oi) => `<button class="opt" onclick="chkM(${i},${oi})">${o}</button>`).join('')
+      : `<textarea id="in${i}" placeholder="${L.ph}"></textarea><button class="btn" onclick="chkC(${i})">${L.rn}</button>`;
+    return `<div class="card ${ok?'done':''} ${!open?'locked':''} ${i===done.length?'active':''}">
+      <div class="head" onclick="this.parentElement.classList.toggle('active')"><b>${open?'':'🔒 '}${tr(x.t)}</b><span style="color:var(--gold)">${ok?L.dn:'+'+x.xp+' XP'}</span></div>
+      <div class="body"><div id="s${i}"><p>${tr(x.d)}</p><pre>${x.c}</pre><button class="btn blue" onclick="showQ(${i})">${L.sq}</button></div>
+      <div id="q${i}" class="quiz"><p><b>${tr(x.q)}</b></p>${inp}<button class="btn ghost" onclick="showS(${i})">${L.rv}</button></div></div></div>`;
+  }).join('');
 }
 draw();
 </script>
